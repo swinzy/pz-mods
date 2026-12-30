@@ -3,15 +3,18 @@
 
   python3 build.py
 
-To add a mod: put its logo in docs/logos/, add an entry to a floor in FLOORS, and run this again.
+To add a mod: put its logo in docs/logos/ and its small icon in docs/logos/small/, add an entry to a floor in FLOORS, and run this again.
 """
 import html
 import pathlib
+import re
 
-DOCS = pathlib.Path(__file__).parent / "docs"
+HERE = pathlib.Path(__file__).parent
+DOCS = HERE / "docs"
 SITE = "https://swinzy.github.io/pz-mods/"
 WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 SOURCE = "https://github.com/swinzy/"
+AUTHOR = "Stephen W Zhang"
 
 LANGS = {
     # code: (folder, name of the language, html lang)
@@ -21,7 +24,8 @@ LANGS = {
 }
 
 T = {
-    "title": {"en": "Mods for Project Zomboid", "zh": "Project Zomboid 模组", "uk": "Моди для Project Zomboid"},
+    "title": {"en": "TeamBanana Mods for Project Zomboid", "zh": "TeamBanana 的 Project Zomboid 模组", "uk": "Моди TeamBanana для Project Zomboid"},
+    "author": {"en": f"By {AUTHOR}", "zh": f"作者：{AUTHOR}", "uk": f"Автор: {AUTHOR}"},
     "intro": {
         "en": "Free mods for Build 42, with open source code. Everything is downstairs. Choose a floor.",
         "zh": "适用于 Build 42 的免费模组，代码全部开源。东西都在楼下，请选择楼层。",
@@ -42,15 +46,16 @@ T = {
         "zh": "请到对应模组的源代码仓库里提交 issue，并写明游戏版本和你用的其他模组。",
         "uk": "Створіть issue в репозиторії коду цього мода. Напишіть, яка у вас версія гри та які ще моди ви використовуєте."},
     "legal": {
-        "en": "Made by {me}. Not affiliated with The Indie Stone, the makers of Project Zomboid. Lettering: {font} by The Overpass Project Authors, SIL Open Font License.",
-        "zh": "由 {me} 制作。与 Project Zomboid 的开发商 The Indie Stone 无关。字体：{font}，作者 The Overpass Project Authors，SIL Open Font License。",
-        "uk": "Автор: {me}. Не пов'язано з The Indie Stone, розробниками Project Zomboid. Шрифт: {font}, автори The Overpass Project Authors, SIL Open Font License."},
+        "en": "Made by {me}. Not affiliated with The Indie Stone, the makers of Project Zomboid. Lettering: {font} by The Overpass Project Authors, SIL Open Font License. Icons: {icons}, MIT.",
+        "zh": "由 {me} 制作。与 Project Zomboid 的开发商 The Indie Stone 无关。字体：{font}，作者 The Overpass Project Authors，SIL Open Font License。图标：{icons}，MIT。",
+        "uk": "Автор: {me}. Не пов'язано з The Indie Stone, розробниками Project Zomboid. Шрифт: {font}, автори The Overpass Project Authors, SIL Open Font License. Значки: {icons}, MIT."},
 }
 
 # play: both, multi or dedicated. name: only where a language has its own.
 FLOORS = [
     {
         "level": "B1",
+        "icon": "heart-pulse-fill",
         "name": {"en": "Everyday survival", "zh": "日常生存", "uk": "Щоденне виживання"},
         "about": {"en": "Things you will use every day.", "zh": "每天都用得上的东西。", "uk": "Те, що знадобиться щодня."},
         "mods": [
@@ -76,7 +81,8 @@ FLOORS = [
     },
     {
         "level": "B2",
-        "name": {"en": "Stories", "zh": "故事", "uk": "Історії"},
+        "icon": "book-fill",
+        "name": {"en": "Lore", "zh": "故事", "uk": "Історії"},
         "about": {"en": "Kentucky goes on without you.", "zh": "没有你，肯塔基的故事也在继续。", "uk": "Кентуккі живе далі й без вас."},
         "mods": [
             {"id": "state-emergency-network", "workshop": 3863207125, "repo": "pz-state-emergency-network", "play": "both",
@@ -95,6 +101,7 @@ FLOORS = [
     },
     {
         "level": "B3",
+        "icon": "people-fill",
         "name": {"en": "Multiplayer and Server", "zh": "多人与服务器", "uk": "Мультиплеєр і сервер"},
         "about": {"en": "For people who run a server for their friends.", "zh": "给开服和朋友一起玩的人。", "uk": "Для тих, хто тримає сервер для друзів."},
         "mods": [
@@ -114,6 +121,7 @@ FLOORS = [
     },
     {
         "level": "B4",
+        "icon": "bug-fill",
         "name": {"en": "Bug fixes", "zh": "修 bug", "uk": "Виправлення помилок"},
         "about": {
             "en": "Each mod works around one bug of the game. Once the game fixes it, you can remove the mod.",
@@ -136,6 +144,7 @@ FLOORS = [
     },
     {
         "level": "B5",
+        "icon": "gear-wide-connected",
         "name": {"en": "Machine room", "zh": "机房", "uk": "Машинне відділення"},
         "about": {"en": "For people who make mods.", "zh": "给做模组的人。", "uk": "Для тих, хто робить моди."},
         "mods": [
@@ -151,6 +160,12 @@ FLOORS = [
 
 ALL = {mod["id"]: mod for floor in FLOORS for mod in floor["mods"]}
 e = html.escape
+
+
+def icon(file):
+    """An icon from icons/ (Bootstrap Icons), written into the page so that it takes the colour of the text."""
+    svg = re.sub(r"\s+", " ", (HERE / "icons" / f"{file}.svg").read_text(encoding="utf-8").strip())
+    return re.sub(r' (xmlns|class)="[^"]*"', "", svg).replace("<svg", '<svg aria-hidden="true"', 1)
 
 
 def name(mod, lang):
@@ -191,8 +206,8 @@ def page(lang):
         f'<li><a href="{root}{f or "./"}" lang="{c}"{" aria-current=page" if key == lang else ""}>{n}</a></li>'
         for key, (f, n, c) in LANGS.items())
     rows = "".join(f"""
-          <li><a class="floor" href="#{f['level']}"><b>{f['level']}</b> {e(f['name'][lang])}</a>
-            <ul>{"".join(f'<li><a href="#{m["id"]}">{e(name(m, lang))}</a></li>' for m in f['mods'])}</ul></li>""" for f in FLOORS)
+          <li><a class="floor" href="#{f['level']}"><b>{f['level']}</b>{icon(f['icon'])}{e(f['name'][lang])}</a>
+            <ul>{"".join(f'<li><a href="#{m["id"]}"><img src="{root}logos/small/{m["id"]}.png" width="32" height="32" alt="">{e(name(m, lang))}</a></li>' for m in f['mods'])}</ul></li>""" for f in FLOORS)
     buttons = f'<li><a href="#L" title="{e(t["lobby"])}" aria-current="true">L</a></li>' + "".join(
         f'<li><a href="#{f["level"]}" title="{e(f["name"][lang])}">{f["level"]}</a></li>' for f in FLOORS)
     floors = "".join(f"""
@@ -205,8 +220,9 @@ def page(lang):
       <div class="mods">{"".join(mod_html(m, lang, root) for m in f['mods'])}
       </div>
     </section>""" for f in FLOORS)
-    legal = e(t["legal"]).format(me=link("https://github.com/swinzy", "swinzy"),
-                                 font=link("https://github.com/RedHatOfficial/Overpass", "Overpass"))
+    legal = e(t["legal"]).format(me=e(AUTHOR),
+                                 font=link("https://github.com/RedHatOfficial/Overpass", "Overpass"),
+                                 icons=link("https://icons.getbootstrap.com/", "Bootstrap Icons"))
     return f"""<!DOCTYPE html>
 <html lang="{code}">
 <head>
@@ -234,6 +250,7 @@ def page(lang):
     <section class="lobby" id="L">
       <ul class="languages" aria-label="{e(t['language'])}">{languages}</ul>
       <h1>{e(t['title']).replace('Project Zomboid', 'Project&nbsp;Zomboid')}</h1>
+      <p class="author">{e(t['author'])}</p>
       <p class="intro">{e(t['intro'])}</p>
       <nav class="board" aria-label="{e(t['directory'])}">
         <ol>{rows}
@@ -244,6 +261,7 @@ def page(lang):
   <footer>
     <h2>{e(t['help_title'])}</h2>
     <p>{e(t['help'])}</p>
+    <p class="profile"><a href="{SOURCE.rstrip('/')}" title="GitHub">{icon('github')}@swinzy</a></p>
     <p class="legal">{legal}</p>
   </footer>
   <script src="{root}elevator.js"></script>
