@@ -140,6 +140,12 @@ FLOORS = [
                  "en": "Your animals keep trusting you after you rejoin or the server restarts.",
                  "zh": "重进游戏或重启服务器后，动物依然信任你。",
                  "uk": "Тварини й далі довіряють вам після повторного входу або перезапуску сервера."}},
+            {"id": "stop-the-blinding-lights", "workshop": 3866308334, "repo": "pz-stop-the-blinding-lights", "play": "multi",
+             "name": {"en": "Stop the Blinding Lights"},
+             "text": {
+                 "en": "Fires no longer break your picture when another player is sneaking.",
+                 "zh": "别的玩家潜行时，火不再弄坏你的画面。",
+                 "uk": "Вогонь більше не псує вам картинку, коли інший гравець крадеться."}},
         ],
     },
     {
