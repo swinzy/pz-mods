@@ -16,6 +16,9 @@ It writes the three pages into `docs/`, which GitHub Pages serves. Commit `build
 To add a mod, put its logo into `docs/logos/` as `<id>.png` (128x128 for pixel art, it is enlarged without blurring), its small icon into
 `docs/logos/small/` (32x32), and add an entry to a floor in `FLOORS`.
 
+Social media show `docs/covers/<language>.png` for a link to the page. `cover.py` makes these pictures from the same texts; it needs
+Playwright. Run it again after adding a mod.
+
 ## Licence
 MIT, except for the mods' logos: see [LICENSE](LICENSE) and [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
 

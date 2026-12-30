@@ -238,7 +238,13 @@ def page(lang):
   <meta name="description" content="{e(t['intro'])}">
   <meta property="og:title" content="{e(t['title'])}">
   <meta property="og:description" content="{e(t['intro'])}">
-  <meta property="og:image" content="{SITE}logos/lift-inc.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{SITE}{folder}">
+  <meta property="og:image" content="{SITE}covers/{lang}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{e(t['title'])}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{SITE}{folder}">
 {alternates}
   <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
@@ -276,7 +282,12 @@ def page(lang):
 """
 
 
-for lang, (folder, _, _) in LANGS.items():
-    (DOCS / folder).mkdir(parents=True, exist_ok=True)
-    (DOCS / folder / "index.html").write_text(page(lang), encoding="utf-8")
-print(f"{len(ALL)} mods, {len(LANGS)} languages")
+def main():
+    for lang, (folder, _, _) in LANGS.items():
+        (DOCS / folder).mkdir(parents=True, exist_ok=True)
+        (DOCS / folder / "index.html").write_text(page(lang), encoding="utf-8")
+    print(f"{len(ALL)} mods, {len(LANGS)} languages")
+
+
+if __name__ == "__main__":
+    main()
