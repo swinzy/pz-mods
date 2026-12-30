@@ -102,7 +102,7 @@ FLOORS = [
     {
         "level": "B3",
         "icon": "people-fill",
-        "name": {"en": "Multiplayer and Server", "zh": "多人与服务器", "uk": "Мультиплеєр і сервер"},
+        "name": {"en": "Multiplayer and server", "zh": "多人与服务器", "uk": "Мультиплеєр і сервер"},
         "about": {"en": "For people who run a server for their friends.", "zh": "给开服和朋友一起玩的人。", "uk": "Для тих, хто тримає сервер для друзів."},
         "mods": [
             {"id": "complete-fairness-time-machine", "workshop": 3865636190, "repo": "pz-complete-fairness-time-machine", "play": "multi",
