@@ -1,0 +1,248 @@
+/* A building that only goes down. Each floor has its own wall paint, like the levels of a car park. */
+@font-face {
+  font-family: Overpass;
+  src: url(fonts/overpass.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --concrete: #d5d9d6;
+  --slab: #434a48;
+  --ink: #16201d;
+  --felt: #17362d;
+  --letters: #f3f7f0;
+  --lamp: #ffb52e;
+  --steel: #a9b1b0;
+  --panel: 6.25rem;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding-left: var(--panel);
+  background: var(--concrete);
+  color: var(--ink);
+  font: 1.125rem/1.55 Overpass, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+}
+ol, ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: .18em; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The elevator: a brushed steel plate, screwed to the door frame */
+.panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: var(--panel);
+  display: grid;
+  place-content: center;
+  background: linear-gradient(90deg, #6d7675, #8f9897 12%, #858e8d 88%, #4f5857);
+}
+.plate {
+  --screw: radial-gradient(circle at 40% 35%, #f4f6f5 0 1px, #a3abaa 2px 3px, #596160 3.5px 4px, transparent 4.5px);
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 1.5rem .8rem 1.6rem;
+  border-radius: 5px;
+  background:
+    var(--screw) 4px 4px / 11px 11px no-repeat,
+    var(--screw) calc(100% - 4px) 4px / 11px 11px no-repeat,
+    var(--screw) 4px calc(100% - 4px) / 11px 11px no-repeat,
+    var(--screw) calc(100% - 4px) calc(100% - 4px) / 11px 11px no-repeat,
+    repeating-linear-gradient(90deg, #fff0 0 1px, #ffffff24 1px 2px, #0000000a 2px 3px),
+    linear-gradient(165deg, #dfe3e2, #bcc3c2 38%, #d3d8d7 55%, #aab2b1);
+  box-shadow: inset 0 1px #ffffffc0, inset 0 -1px #0004, 0 1px 1px #0008, 0 3px 8px #0006;
+}
+.display {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 2.5rem;
+  border-radius: 3px;
+  background: linear-gradient(170deg, #2b1f12, #140d06 45%);
+  box-shadow: inset 0 2px 4px #000, 0 1px #ffffffb0;
+  color: #ffb63a;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 .45em #ff9a00b0;
+}
+.display span { padding-top: .16em; }
+.panel ol { display: grid; gap: .8rem; }
+.panel a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding-top: .18em;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #59615f, #8d9695); /* the ring around the cap */
+  box-shadow: inset 0 1px 2px #0009, 0 1px #ffffffc0;
+  color: #1b2422;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: 0 1px #ffffffa0;
+}
+.panel a::before { /* the cap */
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 26%, #fff, #e3e7e6 34%, #b9c1c0 76%, #a1aaa9);
+  box-shadow: 0 1px 2px #0009, inset 0 1px #fff;
+}
+.panel a:hover::before { filter: brightness(1.06); }
+.panel a:active::before { inset: 5px; box-shadow: inset 0 1px 3px #0009; }
+.panel a[aria-current] {
+  background: #ffb52e;
+  box-shadow: 0 0 9px 2px #ffa51ea0, inset 0 0 3px #a75f00;
+  color: #7a3f00;
+}
+.panel a[aria-current]::before { background: radial-gradient(circle at 36% 26%, #fffdf6, #fdeccb 40%, #e2c793 85%); }
+
+/* Lobby */
+.lobby {
+  min-height: 100vh;
+  padding: 1.5rem var(--edge) 4rem;
+  display: flex;
+  flex-direction: column;
+}
+.languages { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.languages a { display: inline-block; padding: .35rem 0; }
+.languages a[aria-current] { font-weight: 700; text-decoration: none; }
+h1 {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.025em;
+}
+.intro { max-width: 34rem; margin: 1.25rem 0 2.5rem; font-size: 1.375rem; line-height: 1.45; }
+
+/* The directory: white letters pushed into grooved felt */
+.board {
+  margin-bottom: auto;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2.5rem);
+  border: 10px solid #8d9695;
+  background: repeating-linear-gradient(var(--felt) 0 7px, #122c25 7px 9px);
+  color: var(--letters);
+}
+.board > ol > li {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) 2fr;
+  gap: .1rem 2rem;
+  padding: .55rem 0;
+}
+.board a { text-decoration: none; }
+.board a:hover { text-decoration: underline; }
+.board a:focus-visible { outline-color: var(--lamp); }
+.floor { font-weight: 700; font-size: 1.25rem; }
+.floor b { display: inline-block; width: 2.6em; font-weight: 900; }
+.board ul { display: flex; flex-wrap: wrap; gap: .1rem 1.75rem; }
+
+/* Floors */
+.level { border-top: 28px solid var(--slab); padding-bottom: 6rem; }
+.level header {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  overflow: hidden;
+  padding: 0 var(--edge);
+  background: var(--paint);
+  color: var(--on-paint);
+}
+.number {
+  flex: none;
+  font-size: clamp(7rem, 25vw, 21rem);
+  font-weight: 900;
+  line-height: .72;
+  letter-spacing: -.025em;
+  margin: .16em 0 -.11em -.04em;
+}
+.level header div { padding: 2rem 0 clamp(1.25rem, 3vw, 2.5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -.015em; }
+.level header p { max-width: 28rem; margin-top: .6rem; }
+#B1 { --paint: #0d6b61; --on-paint: #fff; }
+#B2 { --paint: #f2b51d; --on-paint: var(--ink); }
+#B3 { --paint: #1f4f94; --on-paint: #fff; }
+#B4 { --paint: #b02d25; --on-paint: #fff; }
+#B5 { --paint: #5a4a78; --on-paint: #fff; }
+
+.mods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr));
+  gap: 3.5rem 4rem;
+  padding: 4rem var(--edge) 0;
+}
+.mod { display: flex; gap: 1.75rem; align-items: flex-start; max-width: 40rem; scroll-margin-top: 3rem; }
+.mod img {
+  flex: none;
+  width: 12rem;
+  height: 12rem;
+  image-rendering: pixelated;
+  border: 6px solid #f6f8f6;
+  box-shadow: 0 0 0 1px #8d9695;
+}
+.mod:target img { border-color: var(--lamp); }
+h3 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; }
+.original { font-size: 1rem; }
+.mod p + p, h3 + p:not(.original) { margin-top: .6rem; }
+.facts { margin-top: .6rem; font-size: 1rem; color: #3b4744; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+.mod .links { margin-top: 1.1rem; }
+.button {
+  padding: .6rem 1rem .5rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: #2f413c; }
+
+footer { border-top: 28px solid var(--slab); padding: 3.5rem var(--edge) 4rem; background: var(--ink); color: #e8ece9; }
+footer a:focus-visible { outline-color: var(--lamp); }
+footer h2 { font-size: 1.75rem; }
+footer p { max-width: 42rem; margin-top: .75rem; }
+footer .legal { margin-top: 2.5rem; font-size: 1rem; color: #b6c0bb; }
+
+:lang(zh-Hans) h1 { max-width: none; letter-spacing: 0; line-height: 1.1; }
+:lang(zh-Hans) :is(h2, h3) { letter-spacing: 0; }
+:lang(uk) h1 { max-width: 15ch; }
+
+@media (max-width: 46rem) {
+  body { padding-left: 0; padding-bottom: 4.5rem; font-size: 1.0625rem; }
+  .panel { inset: auto 0 0; width: auto; display: block; background: none; }
+  .plate { border-radius: 0; padding: .6rem 1rem; box-shadow: inset 0 1px #ffffffc0, 0 -2px 6px #0005; }
+  .display { display: none; }
+  .panel ol { grid-auto-flow: column; gap: clamp(.35rem, 2.4vw, .9rem); }
+  .intro { font-size: 1.2rem; }
+  .board { border-width: 7px; }
+  .board > ol > li { grid-template-columns: 1fr; padding: .7rem 0; }
+  .board ul { padding-left: calc(2.6 * 1.25rem); display: block; }
+  .level header { flex-direction: column; align-items: flex-start; gap: 0; }
+  .number { margin-bottom: .04em; }
+  .level header div { padding-top: .5rem; }
+  .mods { padding-top: 2.5rem; gap: 3rem; }
+}
+@media (max-width: 30rem) {
+  .mod { flex-direction: column; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-height: 34rem) and (min-width: 46.01rem) {
+  .display { display: none; }
+  .plate { padding-block: 1.1rem; }
+  .panel ol { gap: .3rem; }
+  .panel a { width: 2.5rem; height: 2.5rem; font-size: .95rem; }
+}

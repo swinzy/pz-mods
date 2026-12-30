@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Zomboid 模组</title>
+  <meta name="description" content="适用于 Build 42 的免费模组，代码全部开源。东西都在楼下，请选择楼层。">
+  <meta property="og:title" content="Project Zomboid 模组">
+  <meta property="og:description" content="适用于 Build 42 的免费模组，代码全部开源。东西都在楼下，请选择楼层。">
+  <meta property="og:image" content="https://swinzy.github.io/pz-mods/logos/lift-inc.png">
+  <link rel="canonical" href="https://swinzy.github.io/pz-mods/zh/">
+  <link rel="alternate" hreflang="en" href="https://swinzy.github.io/pz-mods/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://swinzy.github.io/pz-mods/zh/">
+  <link rel="alternate" hreflang="uk" href="https://swinzy.github.io/pz-mods/uk/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav class="panel" aria-label="电梯">
+    <div class="plate">
+      <p class="display" aria-hidden="true"><span>L</span></p>
+      <ol><li><a href="#L" title="大堂" aria-current="true">L</a></li><li><a href="#B1" title="日常生存">B1</a></li><li><a href="#B2" title="故事">B2</a></li><li><a href="#B3" title="多人与服务器">B3</a></li><li><a href="#B4" title="修 bug">B4</a></li><li><a href="#B5" title="机房">B5</a></li></ol>
+    </div>
+  </nav>
+  <main>
+    <section class="lobby" id="L">
+      <ul class="languages" aria-label="语言"><li><a href=".././" lang="en">English</a></li><li><a href="../zh/" lang="zh-Hans" aria-current=page>简体中文</a></li><li><a href="../uk/" lang="uk">Українська</a></li></ul>
+      <h1>Project&nbsp;Zomboid 模组</h1>
+      <p class="intro">适用于 Build 42 的免费模组，代码全部开源。东西都在楼下，请选择楼层。</p>
+      <nav class="board" aria-label="楼层指南">
+        <ol>
+          <li><a class="floor" href="#B1"><b>B1</b> 日常生存</a>
+            <ul><li><a href="#healthaware">心里有数™</a></li><li><a href="#last-words-tech">遗言科技™</a></li><li><a href="#lift-inc">僵尸电梯有限公司</a></li></ul></li>
+          <li><a class="floor" href="#B2"><b>B2</b> 故事</a>
+            <ul><li><a href="#state-emergency-network">州紧急广播网</a></li><li><a href="#supplies4us">物资归我</a></li></ul></li>
+          <li><a class="floor" href="#B3"><b>B3</b> 多人与服务器</a>
+            <ul><li><a href="#complete-fairness-time-machine">绝对公平时光机</a></li><li><a href="#server-status-api">服务器状态 API</a></li></ul></li>
+          <li><a class="floor" href="#B4"><b>B4</b> 修 bug</a>
+            <ul><li><a href="#driver-take-on-me">Driver, Take On Me</a></li><li><a href="#animals-dont-you-remember">Animals, Don&#x27;t You Remember</a></li></ul></li>
+          <li><a class="floor" href="#B5"><b>B5</b> 机房</a>
+            <ul><li><a href="#open-supplies">OpenSupplies</a></li></ul></li>
+        </ol>
+      </nav>
+    </section>
+    <section class="level" id="B1" aria-labelledby="B1-name">
+      <header>
+        <span class="number" aria-hidden="true">B1</span>
+        <div><h2 id="B1-name">日常生存</h2>
+        <p>每天都用得上的东西。</p></div>
+      </header>
+      <div class="mods">
+        <article class="mod" id="healthaware">
+          <img src="../logos/healthaware.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>心里有数™</h3>
+            <p class="original" lang="en">HealthAware™</p>
+            <p>在健康面板上用百分比显示伤势，并告诉你是在好转还是恶化。</p>
+            <ul class="facts"><li>单人和多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863184945">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-healthaware">源代码</a></p>
+          </div>
+        </article>
+        <article class="mod" id="last-words-tech">
+          <img src="../logos/last-words-tech.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>遗言科技™</h3>
+            <p class="original" lang="en">LastWordsTech™</p>
+            <p>继承已故队友最多 85% 的经验，并查明他们的死因。</p>
+            <ul class="facts"><li>单人和多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863370431">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-last-words-tech">源代码</a></p>
+          </div>
+        </article>
+        <article class="mod" id="lift-inc">
+          <img src="../logos/lift-inc.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>僵尸电梯有限公司</h3>
+            <p class="original" lang="en">Lift Inc.</p>
+            <p>让地图上的电梯真正能用。这一部除外，它本来就能用。</p>
+            <ul class="facts"><li>单人和多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865687849">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-lift-inc">源代码</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="level" id="B2" aria-labelledby="B2-name">
+      <header>
+        <span class="number" aria-hidden="true">B2</span>
+        <div><h2 id="B2-name">故事</h2>
+        <p>没有你，肯塔基的故事也在继续。</p></div>
+      </header>
+      <div class="mods">
+        <article class="mod" id="state-emergency-network">
+          <img src="../logos/state-emergency-network.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>州紧急广播网</h3>
+            <p class="original" lang="en">State Emergency Network</p>
+            <p>一个电台兼电视台：每天播报停电停水倒计时和天气预报，还有一个原创故事。</p>
+            <ul class="facts"><li>单人和多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-state-emergency-network">源代码</a></p>
+          </div>
+        </article>
+        <article class="mod" id="supplies4us">
+          <img src="../logos/supplies4us.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>物资归我</h3>
+            <p class="original" lang="en">Supplies4Us</p>
+            <p>飞机会坠毁，幸存者会出车祸，他们带的东西都归你，前提是你赶在僵尸前面。</p>
+            <ul class="facts"><li>单人和多人</li><li>需要 <a href="#open-supplies">OpenSupplies</a></li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864607331">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-supplies4us">源代码</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="level" id="B3" aria-labelledby="B3-name">
+      <header>
+        <span class="number" aria-hidden="true">B3</span>
+        <div><h2 id="B3-name">多人与服务器</h2>
+        <p>给开服和朋友一起玩的人。</p></div>
+      </header>
+      <div class="mods">
+        <article class="mod" id="complete-fairness-time-machine">
+          <img src="../logos/complete-fairness-time-machine.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>绝对公平时光机</h3>
+            <p class="original" lang="en">Complete Fairness Time Machine</p>
+            <p>在线的人越少，游戏里的时间过得越慢。</p>
+            <ul class="facts"><li>多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865636190">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-complete-fairness-time-machine">源代码</a></p>
+          </div>
+        </article>
+        <article class="mod" id="server-status-api">
+          <img src="../logos/server-status-api.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>服务器状态 API</h3>
+            <p class="original" lang="en">Server Status API</p>
+            <p>把专用服务器的状态，显示在你自己的网站、机器人或其他程序里。</p>
+            <ul class="facts"><li>专用服务器</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-server-status-api">源代码</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="level" id="B4" aria-labelledby="B4-name">
+      <header>
+        <span class="number" aria-hidden="true">B4</span>
+        <div><h2 id="B4-name">修 bug</h2>
+        <p>每个模组只绕过游戏的一个 bug。等官方修好，就可以卸载。</p></div>
+      </header>
+      <div class="mods">
+        <article class="mod" id="driver-take-on-me">
+          <img src="../logos/driver-take-on-me.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>Driver, Take On Me</h3>
+            <p>别人开的车不再站住不动或乱跳。</p>
+            <ul class="facts"><li>多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866263836">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-driver-take-on-me">源代码</a></p>
+          </div>
+        </article>
+        <article class="mod" id="animals-dont-you-remember">
+          <img src="../logos/animals-dont-you-remember.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>Animals, Don&#x27;t You Remember</h3>
+            <p>重进游戏或重启服务器后，动物依然信任你。</p>
+            <ul class="facts"><li>多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866271131">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-animals-dont-you-remember">源代码</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="level" id="B5" aria-labelledby="B5-name">
+      <header>
+        <span class="number" aria-hidden="true">B5</span>
+        <div><h2 id="B5-name">机房</h2>
+        <p>给做模组的人。</p></div>
+      </header>
+      <div class="mods">
+        <article class="mod" id="open-supplies">
+          <img src="../logos/open-supplies.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>OpenSupplies</h3>
+            <p>给故事模组用的事件引擎，单独安装什么也不会发生。</p>
+            <ul class="facts"><li>单人和多人</li></ul>
+            <p class="links"><a class="button" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039">去创意工坊订阅</a>
+              <a href="https://github.com/swinzy/pz-open-supplies">源代码</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <h2>出问题了？</h2>
+    <p>请到对应模组的源代码仓库里提交 issue，并写明游戏版本和你用的其他模组。</p>
+    <p class="legal">由 <a href="https://github.com/swinzy">swinzy</a> 制作。与 Project Zomboid 的开发商 The Indie Stone 无关。字体：<a href="https://github.com/RedHatOfficial/Overpass">Overpass</a>，作者 The Overpass Project Authors，SIL Open Font License。</p>
+  </footer>
+  <script src="../elevator.js"></script>
+</body>
+</html>

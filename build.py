@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Writes the three language versions of the page into docs/. Needs only Python 3.
+
+  python3 build.py
+
+To add a mod: put its logo in docs/logos/, add an entry to a floor in FLOORS, and run this again.
+"""
+import html
+import pathlib
+
+DOCS = pathlib.Path(__file__).parent / "docs"
+SITE = "https://swinzy.github.io/pz-mods/"
+WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id="
+SOURCE = "https://github.com/swinzy/"
+
+LANGS = {
+    # code: (folder, name of the language, html lang)
+    "en": ("", "English", "en"),
+    "zh": ("zh/", "简体中文", "zh-Hans"),
+    "uk": ("uk/", "Українська", "uk"),
+}
+
+T = {
+    "title": {"en": "Mods for Project Zomboid", "zh": "Project Zomboid 模组", "uk": "Моди для Project Zomboid"},
+    "intro": {
+        "en": "Free mods for Build 42, with open source code. Everything is downstairs. Choose a floor.",
+        "zh": "适用于 Build 42 的免费模组，代码全部开源。东西都在楼下，请选择楼层。",
+        "uk": "Безкоштовні моди для Build 42 з відкритим кодом. Усе внизу. Виберіть поверх."},
+    "directory": {"en": "Building directory", "zh": "楼层指南", "uk": "Покажчик поверхів"},
+    "panel": {"en": "Elevator", "zh": "电梯", "uk": "Ліфт"},
+    "lobby": {"en": "Lobby", "zh": "大堂", "uk": "Вестибюль"},
+    "language": {"en": "Language", "zh": "语言", "uk": "Мова"},
+    "workshop": {"en": "Get it on the Workshop", "zh": "去创意工坊订阅", "uk": "Підписатися в Workshop"},
+    "source": {"en": "Source code", "zh": "源代码", "uk": "Вихідний код"},
+    "both": {"en": "Single player and multiplayer", "zh": "单人和多人", "uk": "Одиночна гра й мультиплеєр"},
+    "multi": {"en": "Multiplayer", "zh": "多人", "uk": "Мультиплеєр"},
+    "dedicated": {"en": "Dedicated servers", "zh": "专用服务器", "uk": "Виділені сервери"},
+    "needs": {"en": "Needs {}", "zh": "需要 {}", "uk": "Потребує {}"},
+    "help_title": {"en": "Something broken?", "zh": "出问题了？", "uk": "Щось не працює?"},
+    "help": {
+        "en": "Open an issue in the mod's source code repository. Say which version of the game you play and which other mods you use.",
+        "zh": "请到对应模组的源代码仓库里提交 issue，并写明游戏版本和你用的其他模组。",
+        "uk": "Створіть issue в репозиторії коду цього мода. Напишіть, яка у вас версія гри та які ще моди ви використовуєте."},
+    "legal": {
+        "en": "Made by {me}. Not affiliated with The Indie Stone, the makers of Project Zomboid. Lettering: {font} by The Overpass Project Authors, SIL Open Font License.",
+        "zh": "由 {me} 制作。与 Project Zomboid 的开发商 The Indie Stone 无关。字体：{font}，作者 The Overpass Project Authors，SIL Open Font License。",
+        "uk": "Автор: {me}. Не пов'язано з The Indie Stone, розробниками Project Zomboid. Шрифт: {font}, автори The Overpass Project Authors, SIL Open Font License."},
+}
+
+# play: both, multi or dedicated. name: only where a language has its own.
+FLOORS = [
+    {
+        "level": "B1",
+        "name": {"en": "Everyday survival", "zh": "日常生存", "uk": "Щоденне виживання"},
+        "about": {"en": "Things you will use every day.", "zh": "每天都用得上的东西。", "uk": "Те, що знадобиться щодня."},
+        "mods": [
+            {"id": "healthaware", "workshop": 3863184945, "repo": "pz-healthaware", "play": "both",
+             "name": {"en": "HealthAware™", "zh": "心里有数™", "uk": "ЗдоровоЗнати™"},
+             "text": {
+                 "en": "Shows your injuries as percentages in the Health panel, and whether they are getting better or worse.",
+                 "zh": "在健康面板上用百分比显示伤势，并告诉你是在好转还是恶化。",
+                 "uk": "Показує ваші травми у відсотках на панелі здоров'я, а також те, краще вам стає чи гірше."}},
+            {"id": "last-words-tech", "workshop": 3863370431, "repo": "pz-last-words-tech", "play": "both",
+             "name": {"en": "LastWordsTech™", "zh": "遗言科技™", "uk": "ОстанніСловаТех™"},
+             "text": {
+                 "en": "Retrieve up to 85% of your dead mate's knowledge and see why they died.",
+                 "zh": "继承已故队友最多 85% 的经验，并查明他们的死因。",
+                 "uk": "Отримайте до 85% знань загиблого товариша та дізнайтеся причину його смерті."}},
+            {"id": "lift-inc", "workshop": 3865687849, "repo": "pz-lift-inc", "play": "both",
+             "name": {"en": "Lift Inc.", "zh": "僵尸电梯有限公司", "uk": "ТОВ «Зомбі-ліфт»"},
+             "text": {
+                 "en": "Makes the elevators on the map work. The one on this page already did.",
+                 "zh": "让地图上的电梯真正能用。这一部除外，它本来就能用。",
+                 "uk": "Ліфти на мапі нарешті працюють. Крім цього, він і так працює."}},
+        ],
+    },
+    {
+        "level": "B2",
+        "name": {"en": "Stories", "zh": "故事", "uk": "Історії"},
+        "about": {"en": "Kentucky goes on without you.", "zh": "没有你，肯塔基的故事也在继续。", "uk": "Кентуккі живе далі й без вас."},
+        "mods": [
+            {"id": "state-emergency-network", "workshop": 3863207125, "repo": "pz-state-emergency-network", "play": "both",
+             "name": {"en": "State Emergency Network", "zh": "州紧急广播网", "uk": "Мережа екстреного мовлення штату"},
+             "text": {
+                 "en": "A radio and TV station with a daily countdown to the power and water shut-off, weather forecasts and a story of its own.",
+                 "zh": "一个电台兼电视台：每天播报停电停水倒计时和天气预报，还有一个原创故事。",
+                 "uk": "Радіо- й телестанція: щоденний відлік до вимкнення світла й води, прогноз погоди та власна історія."}},
+            {"id": "supplies4us", "workshop": 3864607331, "repo": "pz-supplies4us", "play": "both", "needs": "open-supplies",
+             "name": {"en": "Supplies4Us", "zh": "物资归我", "uk": "Supplies4Us"},
+             "text": {
+                 "en": "Planes crash, survivors crash, and everything they carried is yours, if you reach it before the dead do.",
+                 "zh": "飞机会坠毁，幸存者会出车祸，他们带的东西都归你，前提是你赶在僵尸前面。",
+                 "uk": "Літаки падають, вцілілі розбиваються на дорогах, а все, що вони везли, ваше. Якщо встигнете раніше за мерців."}},
+        ],
+    },
+    {
+        "level": "B3",
+        "name": {"en": "Multiplayer and Server", "zh": "多人与服务器", "uk": "Мультиплеєр і сервер"},
+        "about": {"en": "For people who run a server for their friends.", "zh": "给开服和朋友一起玩的人。", "uk": "Для тих, хто тримає сервер для друзів."},
+        "mods": [
+            {"id": "complete-fairness-time-machine", "workshop": 3865636190, "repo": "pz-complete-fairness-time-machine", "play": "multi",
+             "name": {"en": "Complete Fairness Time Machine", "zh": "绝对公平时光机", "uk": "Машина часу повної справедливості"},
+             "text": {
+                 "en": "The fewer players are online, the slower the in-game time passes.",
+                 "zh": "在线的人越少，游戏里的时间过得越慢。",
+                 "uk": "Що менше гравців онлайн, то повільніше минає час у грі."}},
+            {"id": "server-status-api", "workshop": 3863465058, "repo": "pz-server-status-api", "play": "dedicated",
+             "name": {"en": "Server Status API", "zh": "服务器状态 API", "uk": "API стану сервера"},
+             "text": {
+                 "en": "Show your dedicated server's status on your own website, bot or other program.",
+                 "zh": "把专用服务器的状态，显示在你自己的网站、机器人或其他程序里。",
+                 "uk": "Показуйте стан свого виділеного сервера на власному сайті, у боті чи іншій програмі."}},
+        ],
+    },
+    {
+        "level": "B4",
+        "name": {"en": "Bug fixes", "zh": "修 bug", "uk": "Виправлення помилок"},
+        "about": {
+            "en": "Each mod works around one bug of the game. Once the game fixes it, you can remove the mod.",
+            "zh": "每个模组只绕过游戏的一个 bug。等官方修好，就可以卸载。",
+            "uk": "Кожен мод обходить одну помилку гри. Коли гра її виправить, мод можна прибрати."},
+        "mods": [
+            {"id": "driver-take-on-me", "workshop": 3866263836, "repo": "pz-driver-take-on-me", "play": "multi",
+             "name": {"en": "Driver, Take On Me"},
+             "text": {
+                 "en": "Cars driven by others no longer stand still or jump.",
+                 "zh": "别人开的车不再站住不动或乱跳。",
+                 "uk": "Машини, якими керують інші, більше не завмирають і не стрибають."}},
+            {"id": "animals-dont-you-remember", "workshop": 3866271131, "repo": "pz-animals-dont-you-remember", "play": "multi",
+             "name": {"en": "Animals, Don't You Remember"},
+             "text": {
+                 "en": "Your animals keep trusting you after you rejoin or the server restarts.",
+                 "zh": "重进游戏或重启服务器后，动物依然信任你。",
+                 "uk": "Тварини й далі довіряють вам після повторного входу або перезапуску сервера."}},
+        ],
+    },
+    {
+        "level": "B5",
+        "name": {"en": "Machine room", "zh": "机房", "uk": "Машинне відділення"},
+        "about": {"en": "For people who make mods.", "zh": "给做模组的人。", "uk": "Для тих, хто робить моди."},
+        "mods": [
+            {"id": "open-supplies", "workshop": 3864604039, "repo": "pz-open-supplies", "play": "both",
+             "name": {"en": "OpenSupplies"},
+             "text": {
+                 "en": "An event engine for story mods. Alone it does nothing.",
+                 "zh": "给故事模组用的事件引擎，单独安装什么也不会发生。",
+                 "uk": "Рушій подій для сюжетних модів. Сам по собі не робить нічого."}},
+        ],
+    },
+]
+
+ALL = {mod["id"]: mod for floor in FLOORS for mod in floor["mods"]}
+e = html.escape
+
+
+def name(mod, lang):
+    return mod["name"].get(lang, mod["name"]["en"])
+
+
+def link(url, text, css=""):
+    return f'<a{css} href="{e(url)}">{e(text)}</a>'
+
+
+def mod_html(mod, lang, root):
+    own, english = name(mod, lang), mod["name"]["en"]
+    second = f'\n            <p class="original" lang="en">{e(english)}</p>' if own != english else ""
+    facts = [T[mod["play"]][lang]]
+    if "needs" in mod:
+        needed = ALL[mod["needs"]]
+        facts.append(T["needs"][lang].format(f'<a href="#{needed["id"]}">{e(name(needed, lang))}</a>'))
+    facts = "".join(f"<li>{fact}</li>" for fact in facts)
+    return f"""
+        <article class="mod" id="{mod['id']}">
+          <img src="{root}logos/{mod['id']}.png" width="256" height="256" alt="" loading="lazy">
+          <div>
+            <h3>{e(own)}</h3>{second}
+            <p>{e(mod['text'][lang])}</p>
+            <ul class="facts">{facts}</ul>
+            <p class="links">{link(WORKSHOP + str(mod['workshop']), T['workshop'][lang], ' class="button"')}
+              {link(SOURCE + mod['repo'], T['source'][lang])}</p>
+          </div>
+        </article>"""
+
+
+def page(lang):
+    folder, _, code = LANGS[lang]
+    root = "../" if folder else ""
+    t = {key: value[lang] for key, value in T.items()}
+    alternates = "\n".join(f'  <link rel="alternate" hreflang="{c}" href="{SITE}{f}">' for f, _, c in LANGS.values())
+    languages = "".join(
+        f'<li><a href="{root}{f or "./"}" lang="{c}"{" aria-current=page" if key == lang else ""}>{n}</a></li>'
+        for key, (f, n, c) in LANGS.items())
+    rows = "".join(f"""
+          <li><a class="floor" href="#{f['level']}"><b>{f['level']}</b> {e(f['name'][lang])}</a>
+            <ul>{"".join(f'<li><a href="#{m["id"]}">{e(name(m, lang))}</a></li>' for m in f['mods'])}</ul></li>""" for f in FLOORS)
+    buttons = f'<li><a href="#L" title="{e(t["lobby"])}" aria-current="true">L</a></li>' + "".join(
+        f'<li><a href="#{f["level"]}" title="{e(f["name"][lang])}">{f["level"]}</a></li>' for f in FLOORS)
+    floors = "".join(f"""
+    <section class="level" id="{f['level']}" aria-labelledby="{f['level']}-name">
+      <header>
+        <span class="number" aria-hidden="true">{f['level']}</span>
+        <div><h2 id="{f['level']}-name">{e(f['name'][lang])}</h2>
+        <p>{e(f['about'][lang])}</p></div>
+      </header>
+      <div class="mods">{"".join(mod_html(m, lang, root) for m in f['mods'])}
+      </div>
+    </section>""" for f in FLOORS)
+    legal = e(t["legal"]).format(me=link("https://github.com/swinzy", "swinzy"),
+                                 font=link("https://github.com/RedHatOfficial/Overpass", "Overpass"))
+    return f"""<!DOCTYPE html>
+<html lang="{code}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(t['title'])}</title>
+  <meta name="description" content="{e(t['intro'])}">
+  <meta property="og:title" content="{e(t['title'])}">
+  <meta property="og:description" content="{e(t['intro'])}">
+  <meta property="og:image" content="{SITE}logos/lift-inc.png">
+  <link rel="canonical" href="{SITE}{folder}">
+{alternates}
+  <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{root}fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{root}style.css">
+</head>
+<body>
+  <nav class="panel" aria-label="{e(t['panel'])}">
+    <div class="plate">
+      <p class="display" aria-hidden="true"><span>L</span></p>
+      <ol>{buttons}</ol>
+    </div>
+  </nav>
+  <main>
+    <section class="lobby" id="L">
+      <ul class="languages" aria-label="{e(t['language'])}">{languages}</ul>
+      <h1>{e(t['title']).replace('Project Zomboid', 'Project&nbsp;Zomboid')}</h1>
+      <p class="intro">{e(t['intro'])}</p>
+      <nav class="board" aria-label="{e(t['directory'])}">
+        <ol>{rows}
+        </ol>
+      </nav>
+    </section>{floors}
+  </main>
+  <footer>
+    <h2>{e(t['help_title'])}</h2>
+    <p>{e(t['help'])}</p>
+    <p class="legal">{legal}</p>
+  </footer>
+  <script src="{root}elevator.js"></script>
+</body>
+</html>
+"""
+
+
+for lang, (folder, _, _) in LANGS.items():
+    (DOCS / folder).mkdir(parents=True, exist_ok=True)
+    (DOCS / folder / "index.html").write_text(page(lang), encoding="utf-8")
+print(f"{len(ALL)} mods, {len(LANGS)} languages")
