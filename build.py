@@ -163,7 +163,7 @@ FLOORS = [
     {
         "level": "B5",
         "icon": "rulers",
-        "name": {"en": "Blueprint library", "zh": "图纸库", "uk": "Бібліотека креслень"},
+        "name": {"en": "Blueprint library", "zh": "蓝图库", "uk": "Бібліотека креслень"},
         "about": {"en": "For people who make mods.", "zh": "给做模组的人。", "uk": "Для тих, хто робить моди."},
         "mods": [
             {"id": "open-supplies", "workshop": 3864604039, "repo": "pz-open-supplies", "play": "both",

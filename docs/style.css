@@ -182,9 +182,9 @@ h2 { font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 800; line-height: 1.0
 .level header p { max-width: 28rem; margin-top: .6rem; }
 #B1 { --paint: #0d6b61; --on-paint: #fff; }
 #B2 { --paint: #f2b51d; --on-paint: var(--ink); }
-#B3 { --paint: #1f4f94; --on-paint: #fff; }
+#B3 { --paint: #5a4a78; --on-paint: #fff; }
 #B4 { --paint: #b02d25; --on-paint: #fff; }
-#B5 { --paint: #5a4a78; --on-paint: #fff; }
+#B5 { --paint: #1f4f94; --on-paint: #fff; }
 #B6 { --paint: #24262b; --on-paint: #f7c22f; }
 
 .mods {
@@ -230,6 +230,7 @@ footer .legal { margin-top: 1rem; font-size: 1rem; color: #b6c0bb; }
 
 :lang(zh-Hans) h1 { max-width: none; letter-spacing: 0; line-height: 1.1; }
 :lang(zh-Hans) :is(h2, h3) { letter-spacing: 0; }
+:lang(zh-Hans) h3 { word-break: keep-all; }
 :lang(uk) h1 { max-width: 16ch; }
 
 @media (max-width: 46rem) {
