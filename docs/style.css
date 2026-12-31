@@ -203,7 +203,7 @@ h2 { font-size: clamp(1.75rem, 4vw, 3.25rem); font-weight: 800; line-height: 1.0
   box-shadow: 0 0 0 1px #8d9695;
 }
 .mod:target img { border-color: var(--lamp); }
-h3 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; }
+h3 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; text-wrap: balance; }
 .original { font-size: 1rem; }
 .mod p + p, h3 + p:not(.original) { margin-top: .6rem; }
 .facts { margin-top: .6rem; font-size: 1rem; color: #3b4744; }

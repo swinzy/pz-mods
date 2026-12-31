@@ -39,6 +39,7 @@ T = {
     "copr": {"en": "Get it on COPR", "zh": "去 COPR 安装", "uk": "Встановити з COPR"},
     "source": {"en": "Source code", "zh": "源代码", "uk": "Вихідний код"},
     "both": {"en": "Single player and multiplayer", "zh": "单人和多人", "uk": "Одиночна гра й мультиплеєр"},
+    "single": {"en": "Single player", "zh": "单人", "uk": "Одиночна гра"},
     "multi": {"en": "Multiplayer", "zh": "多人", "uk": "Мультиплеєр"},
     "dedicated": {"en": "Dedicated servers", "zh": "专用服务器", "uk": "Виділені сервери"},
     "needs": {"en": "Needs {}", "zh": "需要 {}", "uk": "Потребує {}"},
@@ -55,7 +56,7 @@ T = {
         "uk": "Автор: {me}. Не пов'язано з The Indie Stone, розробниками Project Zomboid. Шрифт: {font}, автори The Overpass Project Authors, SIL Open Font License. Значки: {icons}, MIT."},
 }
 
-# play: both, multi, dedicated or linux. name: only where a language has its own.
+# play: both, single, multi, dedicated or linux. name: only where a language has its own.
 # A mod has its Workshop ID. A tool has copr if it has a package there; included names the tool that it comes with.
 FLOORS = [
     {
@@ -151,6 +152,12 @@ FLOORS = [
                  "en": "Fires no longer break your picture when another player is sneaking.",
                  "zh": "别的玩家潜行时，火不再弄坏你的画面。",
                  "uk": "Вогонь більше не псує вам картинку, коли інший гравець крадеться."}},
+            {"id": "wake-me-up-before-you-go-go", "workshop": 3866887239, "repo": "pz-wake-me-up-before-you-go-go", "play": "multi",
+             "name": {"en": "Wake Me Up Before You Go-Go"},
+             "text": {
+                 "en": "Your animals are no longer frozen and invisible after the server starts.",
+                 "zh": "服务器启动后，动物不再冻住和隐形。",
+                 "uk": "Після запуску сервера ваші тварини більше не завмирають і не стають невидимими."}},
         ],
     },
     {
@@ -165,6 +172,12 @@ FLOORS = [
                  "en": "An event engine for story mods. Alone it does nothing.",
                  "zh": "给故事模组用的事件引擎，单独安装什么也不会发生。",
                  "uk": "Рушій подій для сюжетних модів. Сам по собі не робить нічого."}},
+            {"id": "mod-dev-toolkit", "workshop": 3866962024, "repo": "pz-mod-dev-toolkit", "play": "single",
+             "name": {"en": "TeamBanana Mod Dev Toolkit", "zh": "TeamBanana 模组开发工具箱", "uk": "Набір інструментів для розробки модів TeamBanana"},
+             "text": {
+                 "en": "One click from the main menu into a new test world. In the game, a window moves the time forward.",
+                 "zh": "从主菜单点一下，直接进新的测试世界。进游戏后，还有一个窗口可以把时间往后调。",
+                 "uk": "Один клік у головному меню — і ви в новому тестовому світі. А вікно в самій грі переводить час уперед."}},
         ],
     },
     {
