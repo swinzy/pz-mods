@@ -31,7 +31,7 @@ h1 { margin: 0; padding: 0; max-width: none; font-size: 88px; }
 def cover(lang):
     title = e(T["title"][lang]).replace("Project Zomboid", "Project&nbsp;Zomboid")
     buttons = '<li><a aria-current="true">L</a></li>' + "".join(f"<li><a>{f['level']}</a></li>" for f in FLOORS)
-    icons = "".join(f'<img src="logos/small/{mod}.png" alt="">' for mod in ALL)
+    icons = "".join(f'<img src="logos/small/{mod}.png" alt="">' for mod in ALL if "workshop" in ALL[mod])
     paint = "".join(f'<i id="{f["level"]}"></i>' for f in FLOORS)
     return f"""<!DOCTYPE html><html lang="{LANGS[lang][2]}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="style.css"><style>{CSS}</style></head><body>

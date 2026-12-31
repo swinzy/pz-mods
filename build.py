@@ -3,7 +3,7 @@
 
   python3 build.py
 
-To add a mod: put its logo in docs/logos/ and its small icon in docs/logos/small/, add an entry to a floor in FLOORS, and run this again.
+To add a mod or a tool: put its logo in docs/logos/ and its small icon in docs/logos/small/, add an entry to a floor in FLOORS, and run this again.
 """
 import html
 import pathlib
@@ -14,6 +14,7 @@ DOCS = HERE / "docs"
 SITE = "https://swinzy.github.io/pz-mods/"
 WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 SOURCE = "https://github.com/swinzy/"
+COPR = "https://copr.fedorainfracloud.org/coprs/m1nicrusher/pz-tools/"
 AUTHOR = "Stephen W Zhang"
 
 LANGS = {
@@ -35,23 +36,27 @@ T = {
     "lobby": {"en": "Lobby", "zh": "大堂", "uk": "Вестибюль"},
     "language": {"en": "Language", "zh": "语言", "uk": "Мова"},
     "workshop": {"en": "Get it on the Workshop", "zh": "去创意工坊订阅", "uk": "Підписатися в Workshop"},
+    "copr": {"en": "Get it on COPR", "zh": "去 COPR 安装", "uk": "Встановити з COPR"},
     "source": {"en": "Source code", "zh": "源代码", "uk": "Вихідний код"},
     "both": {"en": "Single player and multiplayer", "zh": "单人和多人", "uk": "Одиночна гра й мультиплеєр"},
     "multi": {"en": "Multiplayer", "zh": "多人", "uk": "Мультиплеєр"},
     "dedicated": {"en": "Dedicated servers", "zh": "专用服务器", "uk": "Виділені сервери"},
     "needs": {"en": "Needs {}", "zh": "需要 {}", "uk": "Потребує {}"},
+    "linux": {"en": "Linux", "zh": "Linux", "uk": "Linux"},
+    "included": {"en": "Comes with {}", "zh": "{} 自带", "uk": "Входить до {}"},
     "help_title": {"en": "Something broken?", "zh": "出问题了？", "uk": "Щось не працює?"},
     "help": {
-        "en": "Open an issue in the mod's source code repository. Say which version of the game you play and which other mods you use.",
-        "zh": "请到对应模组的源代码仓库里提交 issue，并写明游戏版本和你用的其他模组。",
-        "uk": "Створіть issue в репозиторії коду цього мода. Напишіть, яка у вас версія гри та які ще моди ви використовуєте."},
+        "en": "Open an issue in the source code repository of the mod or tool. Say which version of the game you play and which other mods you use.",
+        "zh": "请到对应模组或工具的源代码仓库里提交 issue，并写明游戏版本和你用的其他模组。",
+        "uk": "Створіть issue в репозиторії коду цього мода чи інструмента. Напишіть, яка у вас версія гри та які ще моди ви використовуєте."},
     "legal": {
         "en": "Made by {me}. Not affiliated with The Indie Stone, the makers of Project Zomboid. Lettering: {font} by The Overpass Project Authors, SIL Open Font License. Icons: {icons}, MIT.",
         "zh": "由 {me} 制作。与 Project Zomboid 的开发商 The Indie Stone 无关。字体：{font}，作者 The Overpass Project Authors，SIL Open Font License。图标：{icons}，MIT。",
         "uk": "Автор: {me}. Не пов'язано з The Indie Stone, розробниками Project Zomboid. Шрифт: {font}, автори The Overpass Project Authors, SIL Open Font License. Значки: {icons}, MIT."},
 }
 
-# play: both, multi or dedicated. name: only where a language has its own.
+# play: both, multi, dedicated or linux. name: only where a language has its own.
+# A mod has its Workshop ID. A tool has copr if it has a package there; included names the tool that it comes with.
 FLOORS = [
     {
         "level": "B1",
@@ -150,8 +155,8 @@ FLOORS = [
     },
     {
         "level": "B5",
-        "icon": "gear-wide-connected",
-        "name": {"en": "Machine room", "zh": "机房", "uk": "Машинне відділення"},
+        "icon": "rulers",
+        "name": {"en": "Blueprint library", "zh": "图纸库", "uk": "Бібліотека креслень"},
         "about": {"en": "For people who make mods.", "zh": "给做模组的人。", "uk": "Для тих, хто робить моди."},
         "mods": [
             {"id": "open-supplies", "workshop": 3864604039, "repo": "pz-open-supplies", "play": "both",
@@ -160,6 +165,35 @@ FLOORS = [
                  "en": "An event engine for story mods. Alone it does nothing.",
                  "zh": "给故事模组用的事件引擎，单独安装什么也不会发生。",
                  "uk": "Рушій подій для сюжетних модів. Сам по собі не робить нічого."}},
+        ],
+    },
+    {
+        "level": "B6",
+        "icon": "gear-wide-connected",
+        "name": {"en": "Machine room", "zh": "机房", "uk": "Машинне відділення"},
+        "about": {
+            "en": "Command line tools for people who run servers or make mods.",
+            "zh": "给开服和做模组的人用的命令行工具。",
+            "uk": "Інструменти командного рядка для тих, хто тримає сервер або робить моди."},
+        "mods": [
+            {"id": "pz-server", "copr": True, "repo": "pzserver-cli", "play": "linux",
+             "name": {"en": "pz-server"},
+             "text": {
+                 "en": "Start and stop your dedicated server, change its settings and mods, read its logs and make backups, also over SSH.",
+                 "zh": "管理专用服务器：启动和停止、改设置和模组、看日志、做备份，也能通过 SSH 远程操作。",
+                 "uk": "Запускайте й зупиняйте свій виділений сервер, змінюйте налаштування та моди, читайте журнали й робіть резервні копії, також через SSH."}},
+            {"id": "pz-dev", "copr": True, "repo": "pzdev-cli", "play": "linux", "needs": "pz-server",
+             "name": {"en": "pz-dev"},
+             "text": {
+                 "en": "Try your mods with several game clients and servers side by side, and let automated tests play for you.",
+                 "zh": "同时开好几个客户端和服务器来试你的模组，还能让自动测试替你玩。",
+                 "uk": "Перевіряйте свої моди з кількома клієнтами й серверами одночасно, а автоматичні тести пограють за вас."}},
+            {"id": "pzdev-bridge", "included": "pz-dev", "repo": "pzdev-bridge", "play": "linux",
+             "name": {"en": "pzdev-bridge"},
+             "text": {
+                 "en": "The mod that carries out the tests of pz-dev inside the game. You don't install it yourself.",
+                 "zh": "在游戏里替 pz-dev 执行测试的模组，不用自己安装。",
+                 "uk": "Мод, який виконує тести pz-dev усередині гри. Встановлювати його самостійно не потрібно."}},
         ],
     },
 ]
@@ -186,10 +220,16 @@ def mod_html(mod, lang, root):
     own, english = name(mod, lang), mod["name"]["en"]
     second = f'\n            <p class="original" lang="en">{e(english)}</p>' if own != english else ""
     facts = [T[mod["play"]][lang]]
-    if "needs" in mod:
-        needed = ALL[mod["needs"]]
-        facts.append(T["needs"][lang].format(f'<a href="#{needed["id"]}">{e(name(needed, lang))}</a>'))
+    for relation in ("needs", "included"):
+        if relation in mod:
+            other = ALL[mod[relation]]
+            facts.append(T[relation][lang].format(f'<a href="#{other["id"]}">{e(name(other, lang))}</a>'))
     facts = "".join(f"<li>{fact}</li>" for fact in facts)
+    get = ""
+    if "workshop" in mod:
+        get = link(WORKSHOP + str(mod["workshop"]), T["workshop"][lang], ' class="button"') + "\n              "
+    elif "copr" in mod:
+        get = link(COPR, T["copr"][lang], ' class="button"') + "\n              "
     return f"""
         <article class="mod" id="{mod['id']}">
           <img src="{root}logos/{mod['id']}.png" width="256" height="256" alt="" loading="lazy">
@@ -197,8 +237,7 @@ def mod_html(mod, lang, root):
             <h3>{e(own)}</h3>{second}
             <p>{e(mod['text'][lang])}</p>
             <ul class="facts">{facts}</ul>
-            <p class="links">{link(WORKSHOP + str(mod['workshop']), T['workshop'][lang], ' class="button"')}
-              {link(SOURCE + mod['repo'], T['source'][lang])}</p>
+            <p class="links">{get}{link(SOURCE + mod['repo'], T['source'][lang])}</p>
           </div>
         </article>"""
 
@@ -286,7 +325,7 @@ def main():
     for lang, (folder, _, _) in LANGS.items():
         (DOCS / folder).mkdir(parents=True, exist_ok=True)
         (DOCS / folder / "index.html").write_text(page(lang), encoding="utf-8")
-    print(f"{len(ALL)} mods, {len(LANGS)} languages")
+    print(f"{len(ALL)} mods and tools, {len(LANGS)} languages")
 
 
 if __name__ == "__main__":
