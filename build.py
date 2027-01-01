@@ -83,6 +83,12 @@ FLOORS = [
                  "en": "Makes the elevators on the map work. The one on this page already did.",
                  "zh": "让地图上的电梯真正能用。这一部除外，它本来就能用。",
                  "uk": "Ліфти на мапі нарешті працюють. Крім цього, він і так працює."}},
+            {"id": "magic-vhs", "workshop": 3867880678, "repo": "pz-magic-vhs", "play": "both",
+             "name": {"en": "MagicVHS™", "zh": "魔法录像带™", "uk": "ЧарКасета™"},
+             "text": {
+                 "en": "Puts your own videos on VHS tapes and plays them on the televisions in the game, with picture and sound.",
+                 "zh": "把你自己的视频做成录像带，在游戏里的电视上播放，有画面也有声音。",
+                 "uk": "Записує ваші власні відео на касети VHS і показує їх на телевізорах у грі, із зображенням і звуком."}},
         ],
     },
     {
